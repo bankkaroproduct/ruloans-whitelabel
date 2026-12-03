@@ -21,8 +21,11 @@ const RATE_LIMIT_MAX_REQUESTS = 10;
 const UPSTREAM_REFRESH_MARGIN_MS = 5 * 60 * 1000;
 
 const ALLOWED_ORIGINS = [
-    process.env.NEXT_PUBLIC_APP_URL
-].filter(Boolean) as string[];
+    process.env.NEXT_PUBLIC_APP_URL,
+    'https://ruloans-whitelabel.vercel.app',
+]
+    .filter(Boolean)
+    .map((o) => (o as string).trim().replace(/\/$/, ''));
 
 function isRateLimited(ip: string): boolean {
     const now = Date.now();

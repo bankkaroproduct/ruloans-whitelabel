@@ -7,7 +7,7 @@ export const isWhitelabelDomain = (): boolean => {
 };
 
 /** Public origin of this deployment, used for canonical URLs. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://ruloans.bankkaro.com').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://ruloans-whitelabel.vercel.app').replace(/\/$/, '');
 
 export const getCanonicalUrl = (path: string): string => {
   const cleanPath = path.replace(/\/$/, '');
