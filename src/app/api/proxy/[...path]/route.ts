@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SESSION_COOKIE, verifySession } from '@/lib/tokenSession';
 
-const PARTNER_BASE_URL = process.env.PARTNER_API_BASE_URL || 'https://platform.bankkaro.com/partner';
+// Partner API base. Derived from PARTNER_TOKEN_URL first so the token and the data
+// calls always hit the same environment (a UAT token is rejected by PROD with
+// "Partner has no API permissions configured"). PARTNER_BASE_URL is accepted as an alias.
+const derivedFromTokenUrl = (process.env.PARTNER_TOKEN_URL || '').trim().replace(/\/token\/?$/, '');
+const PARTNER_BASE_URL = (
+  derivedFromTokenUrl ||
+  process.env.PARTNER_API_BASE_URL ||
+  process.env.PARTNER_BASE_URL ||
+  'https://platform.bankkaro.com/partner'
+).trim().replace(/\/$/, '');
 // Public BankKaro API that serves cg-eligiblity (no auth upstream). Production host
 // confirmed by the backend team: bk-prod-external. Do not use bk-api (incomplete card set).
 const BK_ELIGIBILITY_BASE_URL =
